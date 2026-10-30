@@ -63,10 +63,10 @@ public class BasicOpMode_Iterative extends OpMode {
     // Declare OpMode members.
     private ElapsedTime runtime = new ElapsedTime();
     private DcMotor frontLeftDrive = null;
-    private DcMotor backLeftDrive = null;
+   // private DcMotor backLeftDrive = null;
     private DcMotorEx launcher = null;
     private DcMotor frontRightDrive = null;
-    private DcMotor backRightDrive = null;
+   // private DcMotor backRightDrive = null;
     private DcMotor intake = null;
     private CRServo windMill = null;
 
@@ -85,9 +85,9 @@ public class BasicOpMode_Iterative extends OpMode {
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
         frontLeftDrive = hardwareMap.get(DcMotor.class, "frontLeft");
-        backLeftDrive = hardwareMap.get(DcMotor.class, "backLeft");
+        //backLeftDrive = hardwareMap.get(DcMotor.class, "backLeft");
         frontRightDrive = hardwareMap.get(DcMotor.class, "frontRight");
-        backRightDrive = hardwareMap.get(DcMotor.class, "backRight");
+        //backRightDrive = hardwareMap.get(DcMotor.class, "backRight");
         intake = hardwareMap.get(DcMotor.class, "intake");
         double intakePower;
         intake.setZeroPowerBehavior(BRAKE);
@@ -107,9 +107,9 @@ public class BasicOpMode_Iterative extends OpMode {
         // Reverse the direction (flip FORWARD <-> REVERSE ) of any wheel that runs backward
         // Keep testing until ALL the wheels move the robot forward when you push the left joystick forward.
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        //backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        //backRightDrive.setDirection(DcMotor.Direction.FORWARD);
 
 
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -189,8 +189,9 @@ public class BasicOpMode_Iterative extends OpMode {
         // Send calculated power to wheels
         frontLeftDrive.setPower(frontLeftPower);
         frontRightDrive.setPower(frontRightPower);
-        backLeftDrive.setPower(backLeftPower);
-        backRightDrive.setPower(backRightPower);
+        //
+        // backLeftDrive.setPower(backLeftPower);
+        //backRightDrive.setPower(backRightPower);
 
 
         // Show the elapsed game time and wheel power.
