@@ -63,12 +63,14 @@ public class BasicOpMode_Iterative extends OpMode {
     // Declare OpMode members.
     private ElapsedTime runtime = new ElapsedTime();
     private DcMotor frontLeftDrive = null;
-   // private DcMotor backLeftDrive = null;
+   private DcMotor backLeftDrive = null;
     private DcMotorEx launcher = null;
     private DcMotor frontRightDrive = null;
-   // private DcMotor backRightDrive = null;
+    private DcMotor backRightDrive = null;
     private DcMotor intake = null;
     private CRServo windMill = null;
+    private boolean isSpining = false;
+
 
 
     public final int LAUNCHER_TARGET_VELOCITY = 3000;
@@ -85,9 +87,9 @@ public class BasicOpMode_Iterative extends OpMode {
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
         frontLeftDrive = hardwareMap.get(DcMotor.class, "frontLeft");
-        //backLeftDrive = hardwareMap.get(DcMotor.class, "backLeft");
+        backLeftDrive = hardwareMap.get(DcMotor.class, "backLeft");
         frontRightDrive = hardwareMap.get(DcMotor.class, "frontRight");
-        //backRightDrive = hardwareMap.get(DcMotor.class, "backRight");
+        backRightDrive = hardwareMap.get(DcMotor.class, "backRight");
         intake = hardwareMap.get(DcMotor.class, "intake");
         double intakePower;
         intake.setZeroPowerBehavior(BRAKE);
@@ -107,9 +109,12 @@ public class BasicOpMode_Iterative extends OpMode {
         // Reverse the direction (flip FORWARD <-> REVERSE ) of any wheel that runs backward
         // Keep testing until ALL the wheels move the robot forward when you push the left joystick forward.
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        //backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        //backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        windMill.setDirection(DcMotorSimple.Direction.REVERSE);
+
+
 
 
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -146,6 +151,23 @@ public class BasicOpMode_Iterative extends OpMode {
         double axial = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
         double lateral = gamepad1.left_stick_x;
         double yaw = gamepad1.right_stick_x;
+
+        if (gamepad1.b && isSpining == false) {
+            windMill.setPower(1);
+            isSpining = true;
+        } else if (gamepad1.b && isSpining == true){
+            windMill.setPower(0);
+            isSpining = false;
+        }
+
+
+
+
+
+
+
+
+
 
 
         // Combine the joystick requests for each axis-motion to determine each wheel's power.
@@ -190,19 +212,20 @@ public class BasicOpMode_Iterative extends OpMode {
         frontLeftDrive.setPower(frontLeftPower);
         frontRightDrive.setPower(frontRightPower);
         //
-        // backLeftDrive.setPower(backLeftPower);
-        //backRightDrive.setPower(backRightPower);
+         backLeftDrive.setPower(backLeftPower);
+        backRightDrive.setPower(backRightPower);
 
 
         // Show the elapsed game time and wheel power.
         telemetry.addData("Status", "Run Time: " + runtime.toString());
         telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
         telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
+        telemetry.addData("Windmill is spining", isSpining);
         telemetry.update();
 
         intake.setPower(gamepad1.left_trigger - gamepad1.right_trigger);
 
-        windMill.setPower(1);
+
 
 
         launch();
@@ -219,6 +242,7 @@ public class BasicOpMode_Iterative extends OpMode {
         } else {
             launcher.setVelocity(0);
         }
+
 
         /*
          * Here we ask if the driver is currently pressing the right bumper, AND the launcher is
