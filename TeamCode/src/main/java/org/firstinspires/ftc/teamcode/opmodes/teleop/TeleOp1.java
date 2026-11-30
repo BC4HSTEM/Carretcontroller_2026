@@ -24,6 +24,8 @@ public class TeleOp1 extends RobotOpMode {
     }
     @Override
     public void loop() {
+        super.loop();
+        
        robot.drivetrain.mecanumDrive(
                 -gamepad1.left_stick_y,
                 gamepad1.left_stick_x,
