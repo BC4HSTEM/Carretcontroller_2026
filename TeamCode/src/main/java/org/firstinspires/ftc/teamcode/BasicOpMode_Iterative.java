@@ -37,6 +37,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 /*
@@ -68,6 +69,8 @@ public class BasicOpMode_Iterative extends OpMode {
     private CRServo windMill = null;
     private boolean isSpining = false;
 
+    private Servo pusher = null;
+
     public static int LAUNCHER_TARGET_VELOCITY = 1150;
     public static int LAUNCHER_MIN_VELOCITY = 950;
 
@@ -90,7 +93,9 @@ public class BasicOpMode_Iterative extends OpMode {
         intake.setZeroPowerBehavior(BRAKE);
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windMill = hardwareMap.get(CRServo.class, "windMill");
+        pusher = hardwareMap.get(Servo.class, "pusher");
         windMill.setPower(0);
+        pusher.setPosition(0.5);
 
 
         // ########################################################################################
@@ -107,6 +112,7 @@ public class BasicOpMode_Iterative extends OpMode {
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        //pusher.setDirection(Servo.Direction.REVERSE);
         windMill.setDirection(CRServo.Direction.REVERSE);
 
 
@@ -153,6 +159,14 @@ public class BasicOpMode_Iterative extends OpMode {
         } else if (gamepad1.b && isSpining == true){
             windMill.setPower(0);
             isSpining = false;
+        }
+
+        if(gamepad1.dpad_up){
+            pusher.setPosition(pusher.getPosition() + 0.002);
+        }
+
+        if(gamepad1.dpad_down){
+            pusher.setPosition(pusher.getPosition() - 0.002);
         }
 
 
@@ -208,6 +222,7 @@ public class BasicOpMode_Iterative extends OpMode {
         telemetry.addData("Status", "Run Time: " + runtime.toString());
         telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
         telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
+        telemetry.addData("Pusher Position", pusher.getPosition());
         telemetry.update();
 
         intake.setPower(gamepad1.left_trigger - gamepad1.right_trigger);
