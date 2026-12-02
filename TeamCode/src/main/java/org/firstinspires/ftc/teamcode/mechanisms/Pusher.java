@@ -21,8 +21,8 @@ public class Pusher {
 
     private Servo pusher = null;
 
-    public static double upPosition = 1;
-    public static double downPosition = 0.65;
+    public static double upPosition = 0.86;
+    public static double downPosition = 0;
 
     private Pusher.Mode mode = Mode.DOWN;
 
