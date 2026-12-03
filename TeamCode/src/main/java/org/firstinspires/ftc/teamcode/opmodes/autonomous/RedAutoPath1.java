@@ -26,7 +26,7 @@ public class RedAutoPath1 extends RobotOpMode {
 
     private final Pose start = poseFactory.of(56, 8, 90);
     private final Pose path1 = poseFactory.of(56.3394, 41.8838, 90);
-    private final Pose point2Start = poseFactory.of(56.3394, 41.8838, 90);
+    private final Pose point2Start = poseFactory.of(56.3394, 35.8838, 90);
     private final Pose point2 = poseFactory.of(14.8203, 46.3181, 180);
 
     public static double shotsWaitTime = 4000; //ms

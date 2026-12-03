@@ -95,7 +95,7 @@ public class BasicOpMode_Iterative extends OpMode {
         windMill = hardwareMap.get(CRServo.class, "windMill");
         pusher = hardwareMap.get(Servo.class, "pusher");
         windMill.setPower(0);
-        pusher.setPosition(0.5);
+        pusher.setPosition(0);
 
 
         // ########################################################################################
