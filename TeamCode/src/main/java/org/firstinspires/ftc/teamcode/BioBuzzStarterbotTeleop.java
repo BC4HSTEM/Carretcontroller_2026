@@ -10,6 +10,14 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
  @TeleOp
 public class BioBuzzStarterbotTeleop  extends OpMode {
 
+// TO DO LIST
+// Reverse driving direction
+// Program Left and Right intake servos/wheels
+// Right side motor is bound up
+// Determine why windmill is not working
+// Need encoder cable for the flywheel
+
+
 
 
     // Declare OpMode members.
@@ -56,13 +64,13 @@ public class BioBuzzStarterbotTeleop  extends OpMode {
          * to 'get' must correspond to the names assigned during the robot configuration
          * step.
          */
-        leftDrive = hardwareMap.get(DcMotor.class, "left_drive");
-        rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
-        intake = hardwareMap.get(DcMotor.class, "intake");
-        launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        windmillServo = hardwareMap.get(CRServo.class, "windmill");
-        leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
-        rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
+        leftDrive = hardwareMap.get(DcMotor.class, "left_drive"); // port 0
+        rightDrive = hardwareMap.get(DcMotor.class, "right_drive"); // port 1
+        intake = hardwareMap.get(DcMotor.class, "intake"); // port 3
+        launcher = hardwareMap.get(DcMotorEx.class, "launcher"); // port 2
+        windmillServo = hardwareMap.get(CRServo.class, "windmill"); // servo 2
+        leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo"); // servo 1
+        rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo"); // servo 0
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -179,7 +187,9 @@ public class BioBuzzStarterbotTeleop  extends OpMode {
          * Show motor powers on the Driver Station via telemetry.
          */
         telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftPower, rightPower);
+        telemetry.addData("Launcher Velocity", launcher.getVelocity() );
         telemetry.addLine();
+        telemetry.update();
 
     }
 
