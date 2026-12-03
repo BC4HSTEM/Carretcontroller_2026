@@ -37,6 +37,7 @@ public class Feeder {
 
         feeder = robot.hardwareMap.get(CRServo.class, "windMill");
         feeder.setPower(0);
+        feeder.setDirection(CRServo.Direction.REVERSE);
 
         telemetry = robot.telemetry;
     }

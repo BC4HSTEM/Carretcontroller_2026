@@ -21,7 +21,12 @@ public class Launcher {
     private DcMotorEx launcher = null;
 
     public static int LAUNCHER_TARGET_VELOCITY = 1150;
-    public static int LAUNCHER_MIN_VELOCITY = 950;
+    public static int LAUNCHER_MIN_VELOCITY = 1100;
+    public static int LAUNCHER_AUTO_TARGET_VELOCITY = 1800;
+    public static int LAUNCHER_AUTO_MIN_VELOCITY = 1700;
+    private int target_velocity = LAUNCHER_TARGET_VELOCITY;
+    private int min_velocity = LAUNCHER_MIN_VELOCITY;
+
 
     private boolean on = false;
     private Launcher.Mode mode = Launcher.Mode.OFF;
@@ -67,6 +72,11 @@ public class Launcher {
     public boolean atTargetVelocity(){
         return getVelocity() > getMinVelocity();
     }
+    public void setAutoVelocity(){
+        target_velocity = LAUNCHER_AUTO_TARGET_VELOCITY;
+        min_velocity = LAUNCHER_AUTO_MIN_VELOCITY;
+    }
+
 
     private void setVelocity(double velocity) {
         launcher.setVelocity(velocity);

@@ -24,10 +24,13 @@ public class RedAutoPath1 extends RobotOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(56.3394, 41.8838, 90);
-    private final Pose point2Start = poseFactory.of(56.3394, 35.8838, 90);
-    private final Pose point2 = poseFactory.of(14.8203, 46.3181, 180);
+    private final Pose start = poseFactory.of(59.3417, 9.6709, 90);
+    private final Pose path1 = poseFactory.of(59.3417, 19.2915, 90);
+    private final Pose point2Start = poseFactory.of(59.3417, 19.2915, 90);
+    private final Pose point2 = poseFactory.of(27.9636, 44., 141.7815);
+    private final Pose point3Start = poseFactory.of(27.9636,44.,0);
+    private final Pose point3 = poseFactory.of(22.1011, 86.1452,-6);
+
 
     public static double shotsWaitTime = 4000; //ms
 
@@ -37,7 +40,7 @@ public class RedAutoPath1 extends RobotOpMode {
 
                 //path 1
 
-                robot.drivetrain.followPath(path1()),
+
                 waitUntil(robot.launcher::atTargetVelocity).then(robot.feeder.on()),
                 /*waitUntil(robot.launcher::atTargetVelocity).then(instant(() -> {
                     robot.feeder.on().schedule();
@@ -46,11 +49,13 @@ public class RedAutoPath1 extends RobotOpMode {
 
                 }))*/
                 waitMs(shotsWaitTime), //wait until all 4 shots fired
+                robot.drivetrain.followPath(path1()),
                 robot.launcher.off(),
                 robot.feeder.off(),
-                robot.pusher.pusherDown(),
+               // robot.pusher.pusherDown(),
                 //path 2
-                robot.drivetrain.followPath(path2())
+                robot.drivetrain.followPath(path2()),
+                robot.drivetrain.followPath(path3())
 
         );
     }
@@ -59,6 +64,7 @@ public class RedAutoPath1 extends RobotOpMode {
     public void init() {
         super.init();
 
+        robot.launcher.setAutoVelocity();
 
         robot.launcher.on().schedule();
         //make sure pusher is up
@@ -99,4 +105,9 @@ public class RedAutoPath1 extends RobotOpMode {
 
     public Path path2() {
         return Paths.line(point2Start, point2).linear(point2Start, point2);}
+
+
+    public Path path3() {
+        return Paths.line(point3Start,point3).linear(point3Start,point3);
+    }
 }

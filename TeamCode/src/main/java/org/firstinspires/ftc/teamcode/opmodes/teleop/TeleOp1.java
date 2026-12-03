@@ -28,17 +28,21 @@ public class TeleOp1 extends RobotOpMode {
         
        robot.drivetrain.mecanumDrive(
                 -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
-                gamepad1.right_stick_x
+                -gamepad1.left_stick_x,
+                -gamepad1.right_stick_x
 
         );
 
+
         if (gamepad1.left_trigger != 0) robot.intake.on().schedule();
         if (gamepad1.right_trigger != 0) robot.intake.reverse().schedule();
+        if (gamepad1.rightBumperWasPressed()){
+            robot.launcher.on().schedule();
+        }
 
 
-        if(gamepad1.rightBumperWasPressed()){
-            robot.launcher.toggle().schedule();
+        if(gamepad1.bWasPressed()){
+            robot.launcher.off().schedule();
         }
 
         if(robot.launcher.atTargetVelocity()){
