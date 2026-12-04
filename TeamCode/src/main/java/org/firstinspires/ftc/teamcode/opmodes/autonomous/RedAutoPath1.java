@@ -39,12 +39,7 @@ public class RedAutoPath1 extends RobotOpMode {
 
                 robot.drivetrain.followPath(path1()),
                 waitUntil(robot.launcher::atTargetVelocity).then(robot.feeder.on()),
-                /*waitUntil(robot.launcher::atTargetVelocity).then(instant(() -> {
-                    robot.feeder.on().schedule();
-                    waitMs(shotsWaitTime).schedule();
-                    robot.launcher.off().schedule();
 
-                }))*/
                 waitMs(shotsWaitTime), //wait until all 4 shots fired
                 robot.launcher.off(),
                 robot.feeder.off(),
