@@ -24,12 +24,10 @@ public class RedAllianceNonFlowerSidePath1 {
     private final Pose point2Start = poseFactory.of(56.3394, 41.8838, 90);
     private final Pose point2 = poseFactory.of(14.8203, 46.3181, 180);
     public static double shotsWaitTime = 4000; //ms
-
-    private HardwareMap hw = null;
     private Robot robot = null;
     private Telemetry telemetry = null;
-    public RedAllianceNonFlowerSidePath1(HardwareMap hw, Robot robot, Telemetry telemetry){
-        this.hw = hw;
+    public RedAllianceNonFlowerSidePath1(Robot robot, Telemetry telemetry){
+
         this.robot = robot;
         this.telemetry = telemetry;
 

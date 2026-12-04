@@ -46,6 +46,8 @@ public class AutonomousGamePad extends RobotOpMode {
         configureAllianceButtons();
         configureSelectSideButtons();
         configureSelectPathButtons();
+        robot.launcher.setAutoVelocity();
+        robot.pusher.pusherUp().schedule();
         //configureExecutePath();
 
     }
@@ -151,18 +153,18 @@ public class AutonomousGamePad extends RobotOpMode {
             //Path.getInstance().setSelectedPathToFollow(Path.PositionToFollow.PATH_1);
             if (Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.BLUE && Side.getInstance().getPositionSide() == Side.PositionSide.FLOWER_SIDE) {
                 //lueAllianceStageSidePath1 bsPath1 = new BlueAllianceStageSidePath1(hardwareMap, selectedStartPos, telemetry);
-                BlueAllianceFlowerSidePath1 bfPath1 = new BlueAllianceFlowerSidePath1(hardwareMap, robot, telemetry);
+                BlueAllianceFlowerSidePath1 bfPath1 = new BlueAllianceFlowerSidePath1(robot, telemetry);
 
             } else if(Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED && Side.getInstance().getPositionSide() == Side.PositionSide.FLOWER_SIDE){
 
-                RedAllianceFlowerSidePath1 rfPath1 = new RedAllianceFlowerSidePath1(hardwareMap, robot, telemetry);
+                RedAllianceFlowerSidePath1 rfPath1 = new RedAllianceFlowerSidePath1(robot, telemetry);
 
             }
             else if(Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.BLUE && Side.getInstance().getPositionSide() == Side.PositionSide.NON_FLOWER_SIDE){
-                BlueAllianceNonFlowerSidePath1 bnsPath1 = new BlueAllianceNonFlowerSidePath1(hardwareMap, robot, telemetry);
+                BlueAllianceNonFlowerSidePath1 bnsPath1 = new BlueAllianceNonFlowerSidePath1(robot, telemetry);
             }
             else if(Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED && Side.getInstance().getPositionSide() == Side.PositionSide.NON_FLOWER_SIDE){
-                RedAllianceNonFlowerSidePath1 rnsPath1 = new RedAllianceNonFlowerSidePath1 (hardwareMap, robot, telemetry);
+                RedAllianceNonFlowerSidePath1 rnsPath1 = new RedAllianceNonFlowerSidePath1 (robot, telemetry);
             }
         }
 

@@ -19,17 +19,24 @@ public class RedAllianceFlowerSidePath1 {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(56.3394, 41.8838, 90);
-    private final Pose point2Start = poseFactory.of(56.3394, 41.8838, 90);
-    private final Pose point2 = poseFactory.of(14.8203, 46.3181, 180);
+    private final Pose start = poseFactory.of(58.924, 3.8229, 90);
+    private final Pose path1 = poseFactory.of(59.924,9.0576,90);
+    private final Pose point2Start = poseFactory.of(59.924,9.0576, 90);
+    //private final Pose point2Start = poseFactory.of(59.3417, 19.2915, 90);
+    private final Pose point2 = poseFactory.of(59.3417, 19.2915, 90);
+    private final Pose point3Start = poseFactory.of(59.3417, 19.2915, 90);
+    //private final Pose point3Start = poseFactory.of(27.9636, 44., 141.7815);
+    private final Pose point3 = poseFactory.of(27.9636,44.,0);
+    private final Pose point4Start = poseFactory.of(27.9636,44.,0);
+    //private final Pose point4Start = poseFactory.of(22.1011, 86.1452,-6);
+    private final Pose point4 = poseFactory.of(22.1011,86.1452,-6);
+
     public static double shotsWaitTime = 4000; //ms
 
-    private HardwareMap hw = null;
     private Robot robot = null;
     private Telemetry telemetry = null;
-    public RedAllianceFlowerSidePath1(HardwareMap hw, Robot robot, Telemetry telemetry){
-        this.hw = hw;
+    public RedAllianceFlowerSidePath1(Robot robot, Telemetry telemetry){
+
         this.robot = robot;
         this.telemetry = telemetry;
 
@@ -39,19 +46,27 @@ public class RedAllianceFlowerSidePath1 {
         schedule(autoRoutine());
     }
 
-    private Command autoRoutine() {
+    public Command autoRoutine() {
 
         return sequential(
 
+
+
+                //path1
+
                 robot.drivetrain.followPath(path1()),
                 waitUntil(robot.launcher::atTargetVelocity).then(robot.feeder.on()),
-
                 waitMs(shotsWaitTime), //wait until all 4 shots fired
+
                 robot.launcher.off(),
                 robot.feeder.off(),
-                robot.pusher.pusherDown(),
+                robot.pusher.pusherDown()
+                //path 2
+                //robot.drivetrain.followPath(path2()),
+                //robot.drivetrain.followPath(path3()),
+                //robot.drivetrain.followPath(path4())
 
-                robot.drivetrain.followPath(path2())
+
 
         );
     }
@@ -62,5 +77,12 @@ public class RedAllianceFlowerSidePath1 {
 
     private Path path2() {
         return Paths.line(point2Start, point2).linear(point2Start, point2);}
+
+    private Path path3() {
+        return Paths.line(point3Start,point3).linear(point3Start,point3);
+    }
+    private Path path4(){
+        return Paths.line(point4Start,point4).linear(point4Start,point4);
+    }
 
 }
