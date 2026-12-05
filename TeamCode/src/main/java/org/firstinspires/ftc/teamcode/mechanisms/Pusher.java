@@ -52,11 +52,11 @@ public class Pusher {
                 case UP:
 
                     pusher.setPosition(upPosition);
-                    telemetry.addData("Up was pressed", pusher.getPosition());
+                    //telemetry.addData("Up was pressed", pusher.getPosition());
                     break;
                 case DOWN:
                     pusher.setPosition(downPosition);
-                    telemetry.addData("Down was pressed", pusher.getPosition());
+                    //telemetry.addData("Down was pressed", pusher.getPosition());
                     break;
             }
 

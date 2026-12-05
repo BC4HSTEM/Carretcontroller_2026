@@ -40,8 +40,18 @@ public class RedAllianceFlowerSidePath1 {
         this.robot = robot;
         this.telemetry = telemetry;
 
+    }
+
+
+    public void init(){
         robot.drivetrain.setPose(start);
         robot.drivetrain.update();
+
+        robot.launcher.setAutoVelocity();
+
+        robot.launcher.on().schedule();
+        //make sure pusher is up
+        robot.pusher.pusherUp().schedule();
 
         schedule(autoRoutine());
     }
@@ -49,8 +59,6 @@ public class RedAllianceFlowerSidePath1 {
     public Command autoRoutine() {
 
         return sequential(
-
-
 
                 //path1
 

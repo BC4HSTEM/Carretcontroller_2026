@@ -91,8 +91,8 @@ public class Launcher {
                 setVelocity(0);
             }
 
-            telemetry.addData("Launcher Velocity", getVelocity());
-            telemetry.addData("Launcher Target", LAUNCHER_TARGET_VELOCITY);
+            //telemetry.addData("Launcher Velocity", getVelocity());
+            //telemetry.addData("Launcher Target", LAUNCHER_TARGET_VELOCITY);
 
         });
     }

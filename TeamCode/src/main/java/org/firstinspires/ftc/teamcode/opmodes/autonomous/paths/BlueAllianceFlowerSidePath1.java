@@ -19,10 +19,13 @@ public class BlueAllianceFlowerSidePath1 {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(56.3394, 41.8838, 90);
-    private final Pose point2Start = poseFactory.of(56.3394, 41.8838, 90);
-    private final Pose point2 = poseFactory.of(14.8203, 46.3181, 180);
+    private final Pose start = poseFactory.of(86.0753, 133.5225, -90);
+    private final Pose path1 = poseFactory.of(85.8664, 122.8841, -90);
+    private final Pose point2Start = poseFactory.of(85.8664, 122.8841, -90);
+    private final Pose point2 = poseFactory.of(126.189, 81.916, -134.545);
+    private final Pose point3Start = poseFactory.of(126.189,81.916,-134.545);
+    private final Pose point3 = poseFactory.of(122.4006, 52.7378,-180);
+
     public static double shotsWaitTime = 4000; //ms
 
     private Robot robot = null;
@@ -32,34 +35,55 @@ public class BlueAllianceFlowerSidePath1 {
         this.robot = robot;
         this.telemetry = telemetry;
 
+    }
+
+
+    public void init(){
         robot.drivetrain.setPose(start);
         robot.drivetrain.update();
+
+        robot.launcher.setAutoVelocity();
+
+        robot.launcher.on().schedule();
+        //make sure pusher is up
+        robot.pusher.pusherDown().schedule();
 
         schedule(autoRoutine());
     }
 
-    private Command autoRoutine() {
+    public Command autoRoutine() {
 
         return sequential(
 
-                robot.drivetrain.followPath(path1()),
-                waitUntil(robot.launcher::atTargetVelocity).then(robot.feeder.on()),
+                //path 1
 
+
+                waitUntil(robot.launcher::atTargetVelocity).then(robot.feeder.on()),
                 waitMs(shotsWaitTime), //wait until all 4 shots fired
+                //robot.drivetrain.followPath(path1()),
                 robot.launcher.off(),
                 robot.feeder.off(),
-                robot.pusher.pusherDown(),
+               // robot.pusher.pusherDown(),
+                robot.pusher.pusherUp()
 
-                robot.drivetrain.followPath(path2())
+                // robot.pusher.pusherDown(),
+                //path 2
+                //robot.drivetrain.followPath(path2()),
+                //robot.drivetrain.followPath(path3())
 
         );
     }
 
-    private Path path1() {
+    public Path path1() {
         return Paths.line(start, path1).linear(start, path1);
     }
 
-    private Path path2() {
+    public Path path2() {
         return Paths.line(point2Start, point2).linear(point2Start, point2);}
+
+
+    public Path path3(){
+        return Paths.line(point3Start,point3).linear(point3Start,point3);
+    }
 
 }

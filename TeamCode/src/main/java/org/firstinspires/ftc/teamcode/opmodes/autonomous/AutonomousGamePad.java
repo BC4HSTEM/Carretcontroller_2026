@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.opmodes.autonomous;
 
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.infinite;
+import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 //import com.acmerobotics.roadrunner.geometry.Pose2d;
@@ -12,6 +14,7 @@ import com.arcrobotics.ftclib.command.InstantCommand;
 import com.arcrobotics.ftclib.command.SequentialCommandGroup;
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;*/
+import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
@@ -35,22 +38,26 @@ import org.firstinspires.ftc.teamcode.robot.RobotOpMode;
 @Autonomous(name="Auto Gamepad", group="Stage")
 public class AutonomousGamePad extends RobotOpMode {
 
-
     @Override
     public void init() {
+        super.init();
         FtcDashboard dashboard = FtcDashboard.getInstance();
-
-
         showOptions();
+
+
+    }
+
+    @Override
+    public void init_loop() {
+
 
         configureAllianceButtons();
         configureSelectSideButtons();
         configureSelectPathButtons();
-        robot.launcher.setAutoVelocity();
-        robot.pusher.pusherUp().schedule();
-        //configureExecutePath();
+
 
     }
+
 
     @Override
     public void start() {
@@ -58,14 +65,11 @@ public class AutonomousGamePad extends RobotOpMode {
         telemetry.update();
         executePath();
 
-        Scheduler.execute();
-
     }
 
     @Override
     public void loop() {
-        robot.drivetrain.update();
-        Scheduler.execute();
+        super.loop();
 
         telemetry.addData("x", robot.drivetrain.pose().x());
         telemetry.addData("y", robot.drivetrain.pose().y());
@@ -88,11 +92,9 @@ public class AutonomousGamePad extends RobotOpMode {
         }
 
         if(gamepad1.bWasPressed()){
-
             Alliance.getInstance().setAllianceTeam(Alliance.AllianceTeam.RED);
             showSelection();
         }
-
 
     }
 
@@ -150,21 +152,23 @@ public class AutonomousGamePad extends RobotOpMode {
 
 
         if (Path.getInstance().getSelectedPathToFollow() == Path.PositionToFollow.PATH_1) {
-            //Path.getInstance().setSelectedPathToFollow(Path.PositionToFollow.PATH_1);
-            if (Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.BLUE && Side.getInstance().getPositionSide() == Side.PositionSide.FLOWER_SIDE) {
-                //lueAllianceStageSidePath1 bsPath1 = new BlueAllianceStageSidePath1(hardwareMap, selectedStartPos, telemetry);
-                BlueAllianceFlowerSidePath1 bfPath1 = new BlueAllianceFlowerSidePath1(robot, telemetry);
 
+            if (Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.BLUE && Side.getInstance().getPositionSide() == Side.PositionSide.FLOWER_SIDE) {
+
+                BlueAllianceFlowerSidePath1 bfPath1 = new BlueAllianceFlowerSidePath1(robot, telemetry);
+                bfPath1.init();
             } else if(Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED && Side.getInstance().getPositionSide() == Side.PositionSide.FLOWER_SIDE){
 
                 RedAllianceFlowerSidePath1 rfPath1 = new RedAllianceFlowerSidePath1(robot, telemetry);
-
+                rfPath1.init();
             }
             else if(Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.BLUE && Side.getInstance().getPositionSide() == Side.PositionSide.NON_FLOWER_SIDE){
-                BlueAllianceNonFlowerSidePath1 bnsPath1 = new BlueAllianceNonFlowerSidePath1(robot, telemetry);
+                BlueAllianceNonFlowerSidePath1 bnfPath1 = new BlueAllianceNonFlowerSidePath1(robot, telemetry);
+                bnfPath1.init();
             }
             else if(Alliance.getInstance().getAllianceTeam() == Alliance.AllianceTeam.RED && Side.getInstance().getPositionSide() == Side.PositionSide.NON_FLOWER_SIDE){
-                RedAllianceNonFlowerSidePath1 rnsPath1 = new RedAllianceNonFlowerSidePath1 (robot, telemetry);
+                RedAllianceNonFlowerSidePath1 rnfPath1 = new RedAllianceNonFlowerSidePath1 (robot, telemetry);
+                rnfPath1.init();
             }
         }
 
