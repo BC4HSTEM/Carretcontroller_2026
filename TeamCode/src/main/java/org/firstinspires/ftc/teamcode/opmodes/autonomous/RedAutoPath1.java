@@ -41,6 +41,10 @@ public class RedAutoPath1 extends RobotOpMode {
 
     public Command autoRoutine() {
 
+        robot.launcher.on().schedule();
+        //make sure pusher is up
+        robot.pusher.pusherUp().schedule();
+
         return sequential(
 
 
@@ -69,10 +73,6 @@ public class RedAutoPath1 extends RobotOpMode {
         super.init();
 
         robot.launcher.setAutoVelocity();
-
-        robot.launcher.on().schedule();
-        //make sure pusher is up
-        robot.pusher.pusherUp().schedule();
 
         robot.drivetrain.setPose(start);
         robot.drivetrain.update();
